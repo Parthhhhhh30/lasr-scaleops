@@ -40,7 +40,7 @@ Changes persist locally across refreshes. Reset clears changes, notes and remind
 
 **Live demo:** https://lasr-scaleops.vercel.app/
 
-The production site is publicly reachable, and GitHub reports the Vercel deployment status as successful. The full external Playwright regression suite could not be rerun from the Codex cloud because that environment's egress proxy blocks the Vercel hostname before requests reach the application. The same 11 browser journeys pass against the production build locally, so this is recorded as an environment limitation rather than an application failure. [DEPLOYMENT.md](DEPLOYMENT.md) records the production URL and repeatable QA command.
+The production site is publicly reachable, and GitHub reports the Vercel deployment status as successful. All 11 browser journeys passed locally against the production build. The test environment blocked outbound access to the Vercel hostname, so the full suite remains unverified on the public site. [DEPLOYMENT.md](DEPLOYMENT.md) records the production URL and repeatable QA command.
 
 ## Running locally
 
