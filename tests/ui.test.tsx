@@ -28,7 +28,7 @@ describe("connected operator workspaces", () => {
     expect(screen.getByText("5 participants")).toBeInTheDocument();
     fireEvent.click(
       within(screen.getByLabelText("Programme lifecycle")).getByRole("button", {
-        name: /01 Recruit/,
+        name: /01\s*Recruit/,
       }),
     );
     expect(screen.getByText("Lifecycle: Recruit")).toBeInTheDocument();
@@ -41,7 +41,7 @@ describe("connected operator workspaces", () => {
       target: { value: "Amara" },
     });
     fireEvent.click(
-      screen.getByRole("button", { name: /Amara Okafor Evaluation/ }),
+      screen.getByRole("button", { name: /Amara Okafor\s*Evaluation/ }),
     );
     fireEvent.change(screen.getByLabelText("Application stage"), {
       target: { value: "Interview" },
@@ -53,7 +53,7 @@ describe("connected operator workspaces", () => {
     useOpsStore.getState().setView("participants");
     render(<Workspace />);
     fireEvent.click(
-      screen.getByRole("button", { name: /Maya Chen Evaluation/ }),
+      screen.getByRole("button", { name: /Maya Chen\s*Evaluation/ }),
     );
     fireEvent.click(screen.getByLabelText(/Identity document received/));
     expect(
@@ -139,7 +139,7 @@ describe("CohortOps interaction refinements", () => {
     fireEvent.change(screen.getByLabelText("Filter reviewer"), {
       target: { value: "Priya Shah" },
     });
-    fireEvent.click(screen.getByRole("button", { name: /Initial screen 4/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Initial screen\s*4/ }));
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
     const input = screen.getByRole("combobox");
     fireEvent.change(input, { target: { value: "Clear active filters" } });
